@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CareNest clinic desk student demo dashboard for fictional patients and appointments."
+    />
+    <title>CareNest Clinic Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="CareNest dashboard">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span class="brand-copy"><strong>care<span>nest</span></strong><small>CLINIC DESK</small></span>
+        </a>
+
+        <div class="side-label">Workspace</div>
+        <nav class="side-nav" aria-label="Workspace navigation">
+          <button class="nav-item active" type="button" data-view="dashboard"><span>⌂</span>Dashboard</button>
+          <button class="nav-item" type="button" data-view="appointments"><span>▦</span>Appointments</button>
+          <button class="nav-item" type="button" data-view="patients"><span>♙</span>Patient records</button>
+        </nav>
+
+        <div class="side-label clinic-label">Clinic</div>
+        <nav class="side-nav" aria-label="Clinic navigation">
+          <button class="nav-item" type="button" data-view="doctors"><span class="pink">✚</span>Our doctors</button>
+          <button class="nav-item" type="button" data-view="departments"><span class="orange">✿</span>Departments</button>
+          <button class="nav-item" type="button" data-view="assistant"><span class="purple">✦</span>Clinic assistant</button>
+          <button class="nav-item" type="button" data-view="pulse"><span class="blue">◒</span>Clinic pulse</button>
+          <button class="nav-item" type="button" data-view="about"><span class="rose">ⓘ</span>About this project</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-line"><span class="brand-mark mini">+</span><span><strong>CareNest Clinic</strong><small>Front desk workspace</small></span><i></i></div>
+          <div class="workspace-line student-line"><span class="student-icon">▣</span><span><strong>Student project demo</strong><small>Fictional data only</small></span></div>
+        </div>
+      </aside>
+
+      <div class="mobile-scrim" id="mobile-scrim"></div>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumbs"><span>CareNest</span><b>/</b><strong id="breadcrumb-current">Dashboard</strong></div>
+          <div class="topbar-right">
+            <span class="today-date"><span aria-hidden="true">▦</span><time id="current-date"></time></span>
+            <span class="server-status" id="server-status"><i></i><span>Checking server</span></span>
+            <span class="user-chip" aria-label="Student demo">CA</span>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="demo-warning" role="note">
+            <span class="warning-icon">!</span>
+            <p><strong>Student demo — fictional records only.</strong> This prototype has no sign-in or production-grade health-data security. Do not enter real patient information.</p>
+          </div>
+
+          <section class="page-view active" id="page-dashboard" data-page="dashboard">
+            <section class="hero-banner">
+              <div class="hero-copy">
+                <span class="hero-kicker">CLINIC WORKSPACE <i></i> STUDENT PROJECT</span>
+                <h1>CareNest Clinic Dashboard</h1>
+                <p>Manage patient records and appointments from one place.</p>
+              </div>
+              <button class="primary-button hero-action" type="button" data-action="book-appointment"><span>＋</span> Book appointment</button>
+              <div class="hero-rings" aria-hidden="true"></div>
+            </section>
+
+            <section class="project-details" aria-label="Student project details">
+              <strong>Student project details</strong>
+              <span>Name <b>Sai Sreeja</b></span>
+              <span>Section <b>7</b></span>
+              <span>Subject <b>Web Project</b></span>
+            </section>
+
+            <section class="stat-grid" aria-label="Clinic summary">
+              <article class="stat-card violet"><div><span>Appointments today</span><b>▦</b></div><strong id="stat-today">—</strong><small>Scheduled for today</small><i class="stat-rings"></i></article>
+              <article class="stat-card teal"><div><span>Patient records</span><b>♙</b></div><strong id="stat-patients">—</strong><small>Fictional demo profiles</small><i class="stat-rings"></i></article>
+              <article class="stat-card orange-card"><div><span>Upcoming visits</span><b>◷</b></div><strong id="stat-upcoming">—</strong><small>Next 7 days</small><i class="stat-rings"></i></article>
+              <article class="stat-card blue-card"><div><span>Completed today</span><b>✓</b></div><strong id="stat-completed">—</strong><small>Visits marked complete</small><i class="stat-rings"></i></article>
+              <article class="stat-card pink-card"><div><span>Doctors</span><b>＋</b></div><strong id="stat-doctors">—</strong><small>Available demo profiles</small><i class="stat-rings"></i></article>
+            </section>
+
+            <section class="how-card">
+              <div class="how-heading"><span class="how-icon">↗</span><div><h2>How to use this demo</h2><p>Follow these three steps to see how the clinic workflow fits together.</p></div></div>
+              <div class="workflow-steps">
+                <button class="workflow-step step-purple" type="button" data-action="add-patient"><b>01</b><span><strong>Create a patient record</strong><small>Add a fictional profile to the patient directory.</small></span><i>⟶</i></button>
+                <span class="step-dots" aria-hidden="true">···</span>
+                <button class="workflow-step step-teal" type="button" data-action="book-appointment"><b>02</b><span><strong>Book an appointment</strong><small>Choose the patient, doctor, department and time.</small></span><i>⟶</i></button>
+                <span class="step-dots" aria-hidden="true">···</span>
+                <button class="workflow-step step-orange" type="button" data-view="appointments"><b>03</b><span><strong>Update the visit status</strong><small>Find an appointment and mark it complete or cancelled.</small></span><i>⟶</i></button>
+              </div>
+            </section>
+
+            <section class="dashboard-bottom">
+              <article class="panel today-panel">
+                <div class="panel-heading"><div><span class="panel-kicker">YOUR CLINIC, AT A GLANCE</span><h2>Today’s appointments</h2><p>Appointments and sample schedule from the local database.</p></div><button class="text-link" type="button" data-view="appointments">Full schedule <span>→</span></button></div>
+                <div id="dashboard-appointments" class="dashboard-appointment-list"></div>
+              </article>
+              <article class="panel upcoming-panel">
+                <div class="panel-heading"><div><span class="panel-kicker">NEXT ON THE CALENDAR</span><h2>Upcoming visits</h2><p>Your next scheduled appointments.</p></div><button class="icon-button" type="button" data-view="appointments" aria-label="Open appointments">＋</button></div>
+                <div id="dashboard-upcoming" class="upcoming-list"></div>
+              </article>
+            </section>
+          </section>
+
+          <section class="page-view" id="page-appointments" data-page="appointments">
+            <div class="page-title-row"><div><span class="panel-kicker">CLINIC SCHEDULE</span><h1>Appointments</h1><p>Review and update fictional clinic visits.</p></div><button class="primary-button" type="button" data-action="book-appointment">＋ Book appointment</button></div>
+            <section class="panel directory-panel">
+              <div class="directory-toolbar"><label class="search-box"><span>⌕</span><input id="appointment-search" type="search" placeholder="Search patient or doctor" /></label><label class="filter-label">Status <select id="appointment-status"><option value="all">All appointments</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label></div>
+              <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor / department</th><th>Date &amp; time</th><th>Status</th><th>Update</th></tr></thead><tbody id="appointments-table"></tbody></table></div>
+              <p class="empty-state" id="appointments-empty" hidden>No appointments match this view. Book one to get started.</p>
+            </section>
+          </section>
+
+          <section class="page-view" id="page-patients" data-page="patients">
+            <div class="page-title-row"><div><span class="panel-kicker">FICTIONAL DEMO DIRECTORY</span><h1>Patient records</h1><p>Manage sample profiles for this student project.</p></div><button class="primary-button" type="button" data-action="add-patient">＋ Add patient</button></div>
+            <section class="panel directory-panel">
+              <div class="directory-toolbar"><label class="search-box"><span>⌕</span><input id="patient-search" type="search" placeholder="Search patient name or email" /></label><span class="record-count" id="patient-count">0 fictional records</span></div>
+              <div class="patient-grid" id="patient-grid"></div>
+              <p class="empty-state" id="patients-empty" hidden>No patient records found. Add a fictional demo patient to begin.</p>
+            </section>
+          </section>
+
+          <section class="page-view" id="page-doctors" data-page="doctors">
+            <div class="page-title-row"><div><span class="panel-kicker">CARE TEAM</span><h1>Our doctors</h1><p>Meet the fictional doctors in the CareNest demo.</p></div></div>
+            <div class="doctor-grid" id="doctor-grid"></div>
+          </section>
+
+          <section class="page-view" id="page-departments" data-page="departments">
+            <div class="page-title-row"><div><span class="panel-kicker">SPECIALTY DIRECTORY</span><h1>Departments</h1><p>Explore the care teams available in this demo clinic.</p></div></div>
+            <div class="department-grid" id="department-grid"></div>
+          </section>
+
+          <section class="page-view" id="page-assistant" data-page="assistant">
+            <div class="page-title-row"><div><span class="panel-kicker">WORKFLOW HELP</span><h1>Clinic assistant</h1><p>Quick help for using this student project.</p></div></div>
+            <section class="panel assistant-panel"><div class="assistant-mark">✦</div><h2>How can I help with the demo?</h2><p>This assistant explains the app workflow only. It does not provide medical advice.</p><div class="assistant-prompts"><button type="button" data-help="patient">How do I add a patient?</button><button type="button" data-help="appointment">How do I book an appointment?</button><button type="button" data-help="status">How do I update a visit?</button></div><div class="assistant-answer" id="assistant-answer" role="status">Choose a question above to see a quick guide.</div></section>
+          </section>
+
+          <section class="page-view" id="page-pulse" data-page="pulse">
+            <div class="page-title-row"><div><span class="panel-kicker">DEMO OVERVIEW</span><h1>Clinic pulse</h1><p>A quick view of this fictional clinic’s activity.</p></div></div>
+            <div class="pulse-grid"><article class="panel pulse-card"><span>Today’s schedule</span><strong id="pulse-today">—</strong><small>Appointments scheduled today</small></article><article class="panel pulse-card"><span>Care team</span><strong id="pulse-doctors">—</strong><small>Fictional doctor profiles</small></article><article class="panel pulse-card"><span>Patient directory</span><strong id="pulse-patients">—</strong><small>Sample patient records</small></article></div>
+            <div class="demo-warning inline-warning"><span class="warning-icon">!</span><p>All counts are generated from fictional demo data and are not clinical performance metrics.</p></div>
+          </section>
+
+          <section class="page-view" id="page-about" data-page="about">
+            <div class="page-title-row"><div><span class="panel-kicker">PROJECT NOTES</span><h1>About this project</h1><p>A front-desk workflow demo for a web project.</p></div></div>
+            <section class="panel about-panel"><span class="about-mark">✚</span><div><h2>CareNest Clinic Desk</h2><p>This project demonstrates a clinic dashboard, fictional patient directory, doctor listings, and appointment status workflow.</p><dl><div><dt>Student</dt><dd>Sai Sreeja</dd></div><div><dt>Section</dt><dd>7</dd></div><div><dt>Subject</dt><dd>Web Project</dd></div><div><dt>Data policy</dt><dd>Fictional records only — do not enter real patient information.</dd></div></dl></div></section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="patient-dialog" aria-labelledby="patient-dialog-title">
+      <form class="dialog-content" id="patient-form">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <span class="panel-kicker">FICTIONAL DEMO RECORD</span>
+        <h2 id="patient-dialog-title">Add a patient</h2>
+        <p>Use fictional details only. Do not enter real patient information.</p>
+        <label class="dialog-field">Full name<input name="fullName" required minlength="2" maxlength="80" placeholder="e.g. Alex Sample" /></label>
+        <label class="dialog-field">Email<input name="email" type="email" required placeholder="alex@example.test" /></label>
+        <label class="dialog-field">Phone<input name="phone" type="tel" required maxlength="24" placeholder="555-0100" /></label>
+        <label class="dialog-field">Date of birth<input name="dateOfBirth" type="date" required /></label>
+        <button class="primary-button dialog-submit" type="submit">Save patient record</button>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="appointment-dialog" aria-labelledby="appointment-dialog-title">
+      <form class="dialog-content" id="appointment-form">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <span class="panel-kicker">CLINIC SCHEDULE</span>
+        <h2 id="appointment-dialog-title">Book an appointment</h2>
+        <p>Create a visit using fictional demo records.</p>
+        <label class="dialog-field">Patient<select name="patientId" id="appointment-patient" required></select></label>
+        <label class="dialog-field">Doctor<select name="doctorId" id="appointment-doctor" required></select></label>
+        <label class="dialog-field">Date and time<input name="scheduledAt" id="appointment-date" type="datetime-local" required /></label>
+        <button class="primary-button dialog-submit" type="submit">Confirm appointment</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/script.js"></script>
+  </body>
+</html>
